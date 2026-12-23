@@ -1,0 +1,211 @@
+import type { Disease, HistoryItem, Confidence, Ref } from '../types';
+
+/* Helpers keep the demo records compact. */
+const h = (year: number, type: HistoryItem['type'], title: string, detail: string, confidence: Confidence = 'Documented'): HistoryItem => ({ year, type, title, detail, confidence });
+const who = (id: string, label: string): Ref => ({ title: `${label} fact sheet`, source: 'World Health Organization', url: `https://www.who.int/news-room/fact-sheets/detail/${id}` });
+const VERIFY = 'Demo summary - verify against primary sources before citing.';
+
+export const tuberculosis: Disease = {
+  id: 'tuberculosis', name: 'Tuberculosis', category: 'Infectious', pathogenId: 'm-tuberculosis',
+  pathogen: 'Mycobacterium tuberculosis', pathogenType: 'Bacterium',
+  firstRecord: 'Skeletal and mummy evidence points to ancient human infection.', firstRecordConfidence: 'Historical estimate', sortYear: -3000,
+  transmission: 'Airborne: droplet nuclei released by people with active lung disease', transmissionGroup: 'Airborne',
+  status: 'Ongoing', statusNote: 'Curable with a full drug course, but still a major global health burden.',
+  hasVaccine: true, hasTreatment: true, researchScore: 92, updated: '2025-03-12',
+  description: 'A bacterial infection that mainly affects the lungs and can spread through the air. It has been recognised in human populations for thousands of years.',
+  cause: 'Infection with bacteria of the Mycobacterium tuberculosis complex.',
+  symptoms: ['Persistent cough', 'Fever and night sweats', 'Weight loss', 'Fatigue', 'Chest pain'],
+  risk: ['HIV infection', 'Malnutrition', 'Diabetes', 'Tobacco use', 'Crowded living conditions'],
+  prevention: ['Early diagnosis and completing the full treatment course', 'TB preventive treatment for people at high risk', 'BCG vaccination in some national programmes', 'Ventilation and infection control'],
+  history: [
+    h(-3000, 'Record', 'TB-like disease in ancient remains', 'Spinal and tissue changes consistent with TB have been reported in ancient skeletons and mummies; dating and diagnosis vary by study.', 'Historical estimate'),
+    h(1882, 'Discovery', "Koch identifies the tubercle bacillus", "Robert Koch announced the bacterium that causes tuberculosis, a landmark for germ theory."),
+    h(1921, 'Event', 'BCG first used in humans', 'Calmette and Guerin\'s attenuated vaccine strain was first given to a human infant.'),
+    h(1944, 'Discovery', 'Streptomycin enters clinical use', 'The first antibiotic with clear activity against TB, from the laboratory of Selman Waksman.'),
+    h(1998, 'Discovery', 'Genome of M. tuberculosis published', 'Cole and colleagues published the genome sequence of strain H37Rv in Nature.'),
+    h(2010, 'Event', 'Rapid molecular test endorsed', 'WHO endorsed Xpert MTB/RIF, which detects TB and rifampicin resistance genes within hours.'),
+  ],
+  biology: {
+    organism: 'Slow-growing, acid-fast bacillus with a lipid-rich cell wall',
+    characteristics: ['Genome of roughly 4.4 million base pairs', 'Waxy cell wall contributes to drug tolerance', 'Can persist in a dormant state inside host immune cells'],
+    molecules: ['rpoB (RNA polymerase beta subunit; rifampicin target)', 'inhA / katG (isoniazid pathway)', 'ATP synthase (bedaquiline target)'],
+  },
+  treatmentEvolution: [
+    { stage: 'Historical', period: 'Before 1940s', title: 'Rest, fresh air and sanatoria', detail: 'Care centred on rest and nutrition; there was no curative drug.' },
+    { stage: 'Early scientific', period: '1940s - 1960s', title: 'Streptomycin, isoniazid, rifampicin', detail: 'Combination chemotherapy replaced sanatorium care and made cure possible.' },
+    { stage: 'Modern', period: '2010s onward', title: 'Bedaquiline and shorter regimens', detail: 'New drug classes and shorter regimens for drug-resistant TB, guided by molecular testing.' },
+  ],
+  treatmentSummary: 'Multi-drug regimens (isoniazid, rifampicin and others) for several months',
+  vaccine: { availability: 'Available (BCG)', milestone: 'BCG first used in humans in 1921', breakthrough: 'Attenuated Mycobacterium bovis strain developed by serial culture', status: 'BCG protects young children from severe forms; new vaccine candidates are in clinical evaluation.' },
+  biotech: ['Whole-genome sequencing tracks transmission and drug-resistance mutations', 'Molecular diagnostics detect TB and resistance genes in hours', 'Structure-guided drug design against bacterial targets'],
+  research: {
+    milestones: ['Koch identifies the bacillus (1882)', 'Combination chemotherapy established (mid-20th century)', 'Genome sequenced (1998)'],
+    current: ['Shorter regimens for drug-resistant TB', 'Improved vaccine candidates', 'Host-directed therapies'],
+    topics: ['Antimicrobial resistance', 'Mycobacterial genomics', 'Latent TB biomarkers'],
+  },
+  refs: [who('tuberculosis', 'Tuberculosis'), { title: 'Deciphering the biology of Mycobacterium tuberculosis from the complete genome sequence', source: 'Cole et al., Nature 393, 1998' }, { title: 'Die Aetiologie der Tuberculose', source: 'R. Koch, Berliner klinische Wochenschrift, 1882' }],
+};
+
+export const smallpox: Disease = {
+  id: 'smallpox', name: 'Smallpox', category: 'Infectious', pathogenId: 'variola-virus',
+  pathogen: 'Variola virus', pathogenType: 'Virus',
+  firstRecord: 'Skin lesions on the mummy of Ramesses V are often cited as possible evidence.', firstRecordConfidence: 'Historical estimate', sortYear: -1157,
+  transmission: 'Respiratory droplets and close contact with an infected person', transmissionGroup: 'Airborne',
+  status: 'Eradicated', statusNote: 'Declared eradicated by the World Health Assembly in 1980; the only human disease eradicated to date.',
+  hasVaccine: true, hasTreatment: true, researchScore: 70, updated: '2024-11-02',
+  description: 'A severe viral disease that caused epidemics for centuries before global vaccination led to its eradication.',
+  cause: 'Infection with variola virus, an orthopoxvirus.',
+  symptoms: ['High fever', 'Characteristic rash that progresses to pustules and scabs', 'Headache and body aches'],
+  risk: ['Lack of immunity through vaccination or prior infection'],
+  prevention: ['Vaccination (routine vaccination ended after eradication)', 'Strict laboratory containment of remaining virus stocks'],
+  history: [
+    h(-1157, 'Record', 'Possible lesions on a royal mummy', 'Pustular marks on the mummy of Ramesses V have been interpreted as smallpox; the diagnosis is debated.', 'Historical estimate'),
+    h(1721, 'Event', 'Variolation introduced to Britain', 'Inoculation with material from smallpox pustules was promoted in Britain, including by Lady Mary Wortley Montagu.'),
+    h(1796, 'Discovery', "Jenner's first vaccination", 'Edward Jenner inoculated a boy with cowpox material and later showed protection against smallpox.'),
+    h(1967, 'Event', 'Intensified eradication programme', 'WHO scaled up a global campaign built on surveillance and ring vaccination.'),
+    h(1977, 'Event', 'Last natural case', 'The last known naturally occurring case was recorded in Somalia.'),
+    h(1980, 'Event', 'Eradication declared', 'The World Health Assembly declared smallpox eradicated.'),
+  ],
+  biology: {
+    organism: 'Large double-stranded DNA virus (Orthopoxvirus)',
+    characteristics: ['Genome of roughly 186 thousand base pairs', 'Replicates in the cytoplasm of host cells', 'Humans are the only natural host'],
+    molecules: ['p37 envelope protein (target of tecovirimat)', 'Vaccinia-based antigens used in vaccines'],
+  },
+  treatmentEvolution: [
+    { stage: 'Historical', period: 'Before 1796', title: 'Variolation', detail: 'Deliberate inoculation to cause a milder infection; carried real risk.' },
+    { stage: 'Early scientific', period: '1796 - 1970s', title: 'Vaccination', detail: 'Cowpox- and later vaccinia-based vaccination led to eradication.' },
+    { stage: 'Modern', period: '2018 onward', title: 'Antivirals and newer vaccines', detail: 'Tecovirimat was approved in the US in 2018 and a non-replicating vaccine (JYNNEOS) in 2019.' },
+  ],
+  treatmentSummary: 'Supportive care; tecovirimat (antiviral) approved in some countries',
+  vaccine: { availability: 'Available (stockpiled)', milestone: "Jenner's vaccination, 1796", breakthrough: 'First vaccine in history; later freeze-dried and delivered with bifurcated needles', status: 'Disease eradicated; vaccines are held for preparedness.' },
+  biotech: ['Comparative viral genomics', 'Antiviral design against a viral envelope protein', 'Non-replicating vaccine platforms'],
+  research: {
+    milestones: ['Vaccination (1796)', 'Global eradication (1980)'],
+    current: ['Preparedness and countermeasures', 'Orthopoxvirus biology'],
+    topics: ['Biosecurity', 'Vaccine safety', 'Antivirals'],
+  },
+  refs: [{ title: 'Smallpox', source: 'World Health Organization', url: 'https://www.who.int/health-topics/smallpox' }, { title: 'An Inquiry into the Causes and Effects of the Variolae Vaccinae', source: 'E. Jenner, 1798' }],
+};
+
+export const malaria: Disease = {
+  id: 'malaria', name: 'Malaria', category: 'Infectious', pathogenId: 'plasmodium',
+  pathogen: 'Plasmodium species (notably P. falciparum)', pathogenType: 'Parasite',
+  firstRecord: 'Periodic fevers consistent with malaria appear in ancient texts from several civilisations.', firstRecordConfidence: 'Historical estimate', sortYear: -2000,
+  transmission: 'Bite of infected female Anopheles mosquitoes', transmissionGroup: 'Vector-borne',
+  status: 'Endemic', statusNote: 'Endemic in many tropical regions; prevention and treatment tools are expanding.',
+  hasVaccine: true, hasTreatment: true, researchScore: 95, updated: '2025-01-20',
+  description: 'A life-threatening parasitic disease spread by mosquitoes, with a complex life cycle across humans and insects.',
+  cause: 'Infection with Plasmodium parasites.',
+  symptoms: ['Fever and chills', 'Headache', 'Fatigue', 'Severe cases: anaemia and organ complications'],
+  risk: ['Living in or travelling to endemic areas', 'Young age', 'Pregnancy', 'Low prior immunity'],
+  prevention: ['Insecticide-treated bed nets', 'Indoor residual spraying', 'Preventive medicines in selected groups', 'Malaria vaccines in endemic regions'],
+  history: [
+    h(-2000, 'Record', 'Periodic fevers in ancient writings', 'Descriptions of recurring fevers in early medical texts are often linked to malaria; attribution is uncertain.', 'Historical estimate'),
+    h(1880, 'Discovery', 'Laveran observes the parasite', 'Alphonse Laveran saw parasites in the blood of a patient.'),
+    h(1897, 'Discovery', 'Mosquito transmission shown', 'Ronald Ross demonstrated development of the parasite in mosquitoes.'),
+    h(1972, 'Discovery', 'Artemisinin identified', 'Tu Youyou and colleagues isolated artemisinin from Artemisia annua; Nobel Prize in 2015.'),
+    h(2002, 'Discovery', 'P. falciparum genome published', 'The genome of the deadliest human malaria parasite was sequenced.'),
+    h(2021, 'Event', 'First malaria vaccine recommended', 'WHO recommended RTS,S/AS01 for children in endemic regions; R21/Matrix-M followed in 2023.'),
+  ],
+  biology: {
+    organism: 'Single-celled eukaryotic parasite with liver, blood and mosquito stages',
+    characteristics: ['Genome of roughly 23 million base pairs', 'Antigenic variation helps evade immunity', 'Life cycle spans human liver and red blood cells'],
+    molecules: ['Circumsporozoite protein (vaccine antigen)', 'pfcrt (chloroquine resistance)', 'kelch13 (artemisinin resistance marker)'],
+  },
+  treatmentEvolution: [
+    { stage: 'Historical', period: '1600s onward', title: 'Cinchona bark and quinine', detail: 'Bark extracts were used in Europe to treat fevers; quinine was later isolated.' },
+    { stage: 'Early scientific', period: '1940s - 1980s', title: 'Chloroquine and synthetic antimalarials', detail: 'Wide use of chloroquine was followed by the spread of resistance.' },
+    { stage: 'Modern', period: '2000s onward', title: 'Artemisinin combination therapy', detail: 'ACT became the standard for uncomplicated falciparum malaria, with resistance monitored by genetic markers.' },
+  ],
+  treatmentSummary: 'Artemisinin-based combination therapies for uncomplicated falciparum malaria',
+  vaccine: { availability: 'Available (RTS,S and R21)', milestone: 'WHO recommendation in 2021 (RTS,S) and 2023 (R21)', breakthrough: 'Recombinant protein vaccines built on the circumsporozoite protein', status: 'Being rolled out in several African countries; efficacy is partial.' },
+  biotech: ['Genome sequencing guides drug-resistance surveillance', 'Recombinant protein vaccine design', 'Gene-drive and vector biology research'],
+  research: {
+    milestones: ['Mosquito transmission shown (1897)', 'Artemisinin (1972)', 'Genome (2002)', 'First vaccines recommended (2021, 2023)'],
+    current: ['Resistance surveillance', 'Next-generation vaccines', 'Monoclonal antibodies for prevention'],
+    topics: ['Vector control', 'Parasite genomics', 'Drug resistance'],
+  },
+  refs: [who('malaria', 'Malaria'), { title: 'Genome sequence of the human malaria parasite Plasmodium falciparum', source: 'Gardner et al., Nature 419, 2002' }],
+};
+
+export const influenza: Disease = {
+  id: 'influenza', name: 'Influenza', category: 'Infectious', pathogenId: 'influenza-a-virus',
+  pathogen: 'Influenza A and B viruses', pathogenType: 'Virus',
+  firstRecord: 'Hippocratic texts are sometimes cited, but identification is uncertain; a widely documented pandemic is often dated to 1580.', firstRecordConfidence: 'Historical estimate', sortYear: 1580,
+  transmission: 'Respiratory droplets, aerosols and contaminated surfaces', transmissionGroup: 'Airborne',
+  status: 'Ongoing', statusNote: 'Seasonal epidemics every year; pandemic strains emerge from time to time.',
+  hasVaccine: true, hasTreatment: true, researchScore: 88, updated: '2025-02-08',
+  description: 'A common respiratory illness that causes seasonal epidemics and occasional pandemics because the virus constantly changes.',
+  cause: 'Infection with influenza viruses, mainly types A and B.',
+  symptoms: ['Sudden fever', 'Cough', 'Sore throat', 'Muscle aches', 'Fatigue'],
+  risk: ['Older age', 'Young children', 'Pregnancy', 'Chronic conditions'],
+  prevention: ['Annual vaccination', 'Hand hygiene', 'Staying home when sick'],
+  history: [
+    h(1580, 'Outbreak', 'Early well-documented pandemic', 'A widely spreading influenza-like epidemic is often dated to 1580.', 'Historical estimate'),
+    h(1918, 'Outbreak', '1918 influenza pandemic', 'One of the deadliest pandemics in modern history; death estimates vary widely and are still revised.', 'Historical estimate'),
+    h(1933, 'Discovery', 'Human influenza virus isolated', 'Smith, Andrewes and Laidlaw isolated the virus from patients.'),
+    h(1945, 'Event', 'Inactivated vaccine licensed in the US', 'The first licensed influenza vaccines were used in the 1940s.'),
+    h(1999, 'Event', 'Neuraminidase inhibitors approved', 'Oseltamivir and zanamivir became available.'),
+    h(2009, 'Outbreak', 'H1N1 pandemic', 'A new H1N1 strain spread worldwide.'),
+  ],
+  biology: {
+    organism: 'Enveloped RNA virus with a segmented genome',
+    characteristics: ['Eight negative-sense RNA segments', 'Antigenic drift (small changes) and shift (reassortment)', 'Birds and other animals act as reservoirs'],
+    molecules: ['Hemagglutinin (HA; main vaccine antigen)', 'Neuraminidase (NA; antiviral target)', 'M2 ion channel'],
+  },
+  treatmentEvolution: [
+    { stage: 'Historical', period: 'Before the 1930s', title: 'Rest and supportive care', detail: 'The cause was unknown; care was supportive.' },
+    { stage: 'Early scientific', period: '1940s - 1990s', title: 'Inactivated vaccines and early antivirals', detail: 'Vaccination became the main prevention tool.' },
+    { stage: 'Modern', period: '1999 onward', title: 'Neuraminidase and endonuclease inhibitors', detail: 'Targeted antivirals such as oseltamivir and baloxavir.' },
+  ],
+  treatmentSummary: 'Supportive care; neuraminidase inhibitors and baloxavir in suitable cases',
+  vaccine: { availability: 'Available (updated each season)', milestone: 'First inactivated vaccines in the 1940s', breakthrough: 'Growth in eggs, then cell-based and recombinant production', status: 'Strain selection is reviewed regularly; mRNA candidates are under study (verify current status).' },
+  biotech: ['Global genomic surveillance guides vaccine strain selection', 'Recombinant HA vaccines', 'Computational modelling of viral evolution'],
+  research: {
+    milestones: ['Virus isolated (1933)', 'Vaccines (1940s)', 'Antivirals (1999)'],
+    current: ['Broadly protective ("universal") vaccines', 'Avian influenza monitoring', 'mRNA vaccine candidates'],
+    topics: ['Viral evolution', 'Zoonosis', 'Immunology'],
+  },
+  refs: [who('influenza-(seasonal)', 'Influenza (seasonal)'), { title: 'A virus obtained from influenza patients', source: 'Smith, Andrewes & Laidlaw, The Lancet, 1933' }],
+};
+
+export const cholera: Disease = {
+  id: 'cholera', name: 'Cholera', category: 'Infectious', pathogenId: 'v-cholerae',
+  pathogen: 'Vibrio cholerae', pathogenType: 'Bacterium',
+  firstRecord: 'Cholera-like illness appears in ancient texts; the first of seven recorded pandemics began in 1817.', firstRecordConfidence: 'Historical estimate', sortYear: 1817,
+  transmission: 'Ingestion of food or water contaminated with the bacterium', transmissionGroup: 'Waterborne / Foodborne',
+  status: 'Endemic', statusNote: 'Persists where clean water and sanitation are limited; the seventh pandemic is generally dated from 1961.',
+  hasVaccine: true, hasTreatment: true, researchScore: 74, updated: '2024-12-15',
+  description: 'An acute diarrhoeal infection that can cause severe dehydration within hours if untreated, but is highly treatable with rehydration.',
+  cause: 'Infection with toxin-producing strains of Vibrio cholerae.',
+  symptoms: ['Profuse watery diarrhoea', 'Vomiting', 'Rapid dehydration', 'Muscle cramps'],
+  risk: ['Unsafe water', 'Poor sanitation', 'Crowded displacement settings'],
+  prevention: ['Safe water and sanitation', 'Oral cholera vaccines', 'Hand hygiene and food safety'],
+  history: [
+    h(1817, 'Outbreak', 'First pandemic begins', 'Cholera spread from the Bengal region across Asia; this is the first of seven recorded pandemics.'),
+    h(1854, 'Discovery', "John Snow's Broad Street investigation", 'Snow mapped cases in London and linked them to a contaminated water pump, supporting waterborne spread.'),
+    h(1883, 'Discovery', 'Koch isolates the bacterium', 'Robert Koch identified Vibrio cholerae as the cause.'),
+    h(1892, 'Event', 'Early cholera vaccine', 'Waldemar Haffkine developed an early vaccine.'),
+    h(1961, 'Outbreak', 'Seventh pandemic begins', 'The El Tor biotype began spreading worldwide.'),
+    h(2000, 'Discovery', 'Genome of V. cholerae sequenced', 'Heidelberg and colleagues published the genome in Nature.'),
+  ],
+  biology: {
+    organism: 'Curved, motile Gram-negative bacterium',
+    characteristics: ['Genome organised on two chromosomes', 'Cholera toxin is encoded by a bacteriophage', 'Lives in aquatic environments'],
+    molecules: ['ctxA / ctxB (cholera toxin)', 'tcpA (toxin-coregulated pilus)'],
+  },
+  treatmentEvolution: [
+    { stage: 'Historical', period: '1800s', title: 'Bloodletting and miasma-based remedies', detail: 'Ineffective approaches based on prevailing theories of disease.' },
+    { stage: 'Early scientific', period: '1900s', title: 'Intravenous fluids and antibiotics', detail: 'Fluid replacement and later antibiotics reduced mortality.' },
+    { stage: 'Modern', period: '1960s onward', title: 'Oral rehydration therapy', detail: 'Glucose-electrolyte solutions made treatment simple, cheap and widely deployable.' },
+  ],
+  treatmentSummary: 'Rapid rehydration (oral or intravenous); antibiotics in selected cases',
+  vaccine: { availability: 'Available (oral vaccines)', milestone: 'Early vaccine in 1892; modern oral vaccines from the late 20th century', breakthrough: 'Killed whole-cell oral vaccines suited to mass campaigns', status: 'Used in outbreak response and preventive campaigns; supply has been limited (verify current figures).' },
+  biotech: ['Genomic epidemiology traces pandemic lineages', 'Toxin biology informs vaccine design', 'Rapid diagnostic tests in the field'],
+  research: {
+    milestones: ['Waterborne spread shown (1854)', 'Bacterium isolated (1883)', 'Oral rehydration therapy (1960s)'],
+    current: ['Improved oral vaccines', 'Environmental surveillance', 'Antimicrobial resistance tracking'],
+    topics: ['Water and sanitation', 'Bacterial genomics', 'Outbreak response'],
+  },
+  refs: [who('cholera', 'Cholera'), { title: 'On the Mode of Communication of Cholera', source: 'J. Snow, 1855' }],
+};
